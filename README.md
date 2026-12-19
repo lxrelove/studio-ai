@@ -10,6 +10,9 @@ Study smarter from your own notes: paste text, get keywords, flashcards and a qu
 - Generates multiple-choice quiz questions
 - Italian and English stop words
 
+## Web app
+Open `index.html` in your browser (double-click the file, or serve the folder with any static server). Paste your text into the page, then generate flashcards and a quiz from it. No installation or account is needed.
+
 ## Run it
 ```bash
 npm start
@@ -20,4 +23,4 @@ Requires Node.js 18+. The demo text runs immediately and prints keywords, flashc
 Replace the `demo` string in `src/studio.ts` with your notes and run again.
 
 ## Tech
-TypeScript, Node.js. MIT license.
+HTML, TypeScript, Node.js. MIT license.
