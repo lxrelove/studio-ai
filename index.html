@@ -1,0 +1,10 @@
+<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Studio AI</title>
+<style>body{font-family:system-ui;background:#0f172a;color:white;margin:0;padding:24px}textarea{width:100%;height:180px;border-radius:16px;padding:16px;font-size:16px}button{background:#7c3aed;color:white;border:0;padding:14px 22px;border-radius:999px;font-size:16px;margin:12px 0}.card{background:#1e293b;border-radius:16px;padding:16px;margin:12px 0}details{margin:8px 0}</style>
+<h1>Studio AI 📚</h1><p>Incolla appunti, ottieni parole chiave, flashcard e quiz. Tutto nel browser, niente copia nel file.</p>
+<textarea id="t" placeholder="Incolla qui i tuoi appunti...">La fotosintesi è il processo con cui le piante trasformano luce acqua e anidride carbonica in zuccheri e ossigeno. La clorofilla assorbe soprattutto luce blu e rossa. Questo processo sostiene quasi tutta la vita sulla Terra perché produce ossigeno e cibo.</textarea>
+<button onclick="go()">Genera studio</button><div id="out"></div>
+<script>
+function kw(t){let s=new Set("il lo la le gli di a da in con su per tra fra che e non si più anche come the a an and or of to in is are".split(" ")),c={};(t.toLowerCase().match(/[\p{L}]{4,}/gu)||[]).forEach(w=>{if(!s.has(w))c[w]=(c[w]||0)+1});return Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,8).map(e=>e[0])}
+function go(){let t=document.getElementById('t').value,k=kw(t),sent=t.split(/[.!?]\s+/).filter(s=>s.length>25);document.getElementById('out').innerHTML='<div class=card><b>Parole chiave:</b> '+k.join(', ')+'</div>'+sent.map((s,i)=>'<div class=card><b>Flashcard '+(i+1)+'</b><details><summary>Che cosa dice su '+(kw(s)[0]||'questo')+'?</summary>'+s+'</details></div>').join('')+k.slice(0,5).map((x,i)=>'<div class=card><b>Quiz '+(i+1)+'</b><br>Quale parola chiave compare? '+[x,'cucina','sport','fotografia'].sort().join(' / ')+'<details><summary>Risposta</summary>'+x+'</details></div>').join('')}
+go();
+</script></html>
